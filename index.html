@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--yellow:#FFDB58;--navy:#2D1F6B;--pink:#D4177F;--teal:#0B7F8C;--white:#fff;--ink:#241A57}
+:root{--yellow:#FFDB58;--navy:#2D1F6B;--pink:#D4177F;--white:#fff;--ink:#241A57}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--yellow);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.55}
 h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #banner{display:none;background:var(--pink);color:#fff;font-weight:700;padding:10px 20px;text-align:center}
 .hero{background:var(--navy);color:#fff;padding:56px 0 64px;border-radius:0 0 40px 40px}
 .hero h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:700}
@@ -27,42 +27,39 @@ h2{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;color:var(--navy);margin-b
 .lead{margin:0 0 20px;font-weight:700}
 .langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;list-style:none;margin:0;padding:0}
 .langs a{display:flex;flex-direction:column;justify-content:center;min-height:68px;padding:10px 16px;background:#fff;border:3px solid var(--navy);border-radius:18px;text-decoration:none;font-weight:800;font-size:1.15rem}
-.langs a small{font-weight:700;font-size:.8rem;color:#5a4f8f}
+.langs small{font-weight:700;font-size:.8rem;color:#5a4f8f}
 .langs a:hover{background:var(--navy);color:#fff}
 .langs a:hover small{color:#d8d2f5}
 .note{font-size:.95rem;font-weight:700;margin-top:16px;max-width:60ch}
-#localnote{display:none;background:#fff;border:3px dashed var(--navy);border-radius:14px;padding:10px 14px;margin-top:16px;font-size:.95rem}
 .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
 .card{background:#fff;border:3px solid var(--navy);border-radius:22px;padding:18px}
 .card h3{font-size:1.35rem;color:var(--pink);margin-bottom:6px}
 .card p{margin:0;font-weight:700;font-size:1rem}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}.chips li{background:var(--yellow);border:3px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--yellow);border:3px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:800}
 .goal{background:var(--navy);color:#fff;border-radius:28px;padding:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .goal b{font-family:'Fredoka',sans-serif;font-size:clamp(4rem,14vw,6rem);line-height:.9;color:var(--yellow)}
 .goal p{margin:0;font-weight:700;flex:1;min-width:200px}
-.swaps{width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:8px}
-.swaps th{text-align:left;font-family:'Fredoka',sans-serif;color:var(--navy);font-size:1.1rem;padding:0 14px}
-.swaps td{background:#fff;border:3px solid var(--navy);padding:12px 14px;font-weight:800}
-.swaps td:first-child{border-radius:16px 0 0 16px;border-right:0}
-.swaps td:last-child{border-radius:0 16px 16px 0}
-.plan{width:100%;border-collapse:separate;border-spacing:0 8px}
-.plan th{text-align:left;font-family:'Fredoka',sans-serif;color:var(--navy);padding:0 6px}
+.swaps,.plan{width:100%;border-collapse:separate;border-spacing:0 8px}
+.swaps th,.plan th{text-align:start;font-family:'Fredoka',sans-serif;color:var(--navy);font-size:1.1rem;padding:0 6px}
+.swaps td{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:12px 14px;font-weight:800;width:50%}
 .plan td{padding:0 6px 0 0}
 .plan td:first-child{font-family:'Fredoka',sans-serif;font-weight:700;width:4.5em;color:var(--pink)}
-.plan input{width:100%;font:inherit;font-weight:700;padding:8px 10px;border:3px solid var(--navy);border-radius:12px;background:#fff;color:var(--ink)}
 .plan td:last-child{width:6.5em}
+.plan input{width:100%;font:inherit;font-weight:700;padding:8px 10px;border:3px solid var(--navy);border-radius:12px;background:#fff;color:var(--ink)}
 .safety{font-weight:700;margin-top:18px}
 footer{margin-top:56px;background:var(--navy);color:#e9e5fb;padding:32px 0 40px;font-size:.9rem}
 footer h2{color:#fff;font-size:1.4rem}
 footer li{margin-bottom:8px}
-footer a{color:#fff}
-@media print{.hero{border-radius:0}.langs a{border-width:2px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#localnote{display:none;background:#fff;border:3px dashed var(--navy);border-radius:14px;padding:10px 14px;margin-top:16px;font-size:.95rem}
+@media print{.hero{border-radius:0}}
 </style>
 </head>
 <body>
 
 <div id="banner" role="status">This page has been translated automatically and may contain mistakes.</div>
+
+<div id="banner" role="status">This page has been translated automatically and may contain mistakes. If anything about your health is unclear, ask a pharmacist, GP or other health professional.</div>
 
 <header class="hero">
   <div class="wrap">
@@ -129,7 +126,15 @@ footer a{color:#fff}
     <p class="lead">Write what you did and for how long. Print this page to keep a copy.</p>
     <table class="plan">
       <thead><tr><th scope="col">Day</th><th scope="col">What I did</th><th scope="col">Minutes</th></tr></thead>
-      <tbody id="plan"></tbody>
+      <tbody>
+        <tr><td>Mon</td><td><label><span class="sr">What I did on Monday</span><input type="text"></label></td><td><label><span class="sr">Minutes on Monday</span><input type="number" min="0" inputmode="numeric"></label></td></tr>
+        <tr><td>Tue</td><td><label><span class="sr">What I did on Tuesday</span><input type="text"></label></td><td><label><span class="sr">Minutes on Tuesday</span><input type="number" min="0" inputmode="numeric"></label></td></tr>
+        <tr><td>Wed</td><td><label><span class="sr">What I did on Wednesday</span><input type="text"></label></td><td><label><span class="sr">Minutes on Wednesday</span><input type="number" min="0" inputmode="numeric"></label></td></tr>
+        <tr><td>Thu</td><td><label><span class="sr">What I did on Thursday</span><input type="text"></label></td><td><label><span class="sr">Minutes on Thursday</span><input type="number" min="0" inputmode="numeric"></label></td></tr>
+        <tr><td>Fri</td><td><label><span class="sr">What I did on Friday</span><input type="text"></label></td><td><label><span class="sr">Minutes on Friday</span><input type="number" min="0" inputmode="numeric"></label></td></tr>
+        <tr><td>Sat</td><td><label><span class="sr">What I did on Saturday</span><input type="text"></label></td><td><label><span class="sr">Minutes on Saturday</span><input type="number" min="0" inputmode="numeric"></label></td></tr>
+        <tr><td>Sun</td><td><label><span class="sr">What I did on Sunday</span><input type="text"></label></td><td><label><span class="sr">Minutes on Sunday</span><input type="number" min="0" inputmode="numeric"></label></td></tr>
+      </tbody>
     </table>
     <p class="safety">Aim for 150 minutes a week. Start small. If you have a health condition or have not been active for a while, check with your GP or pharmacist first.</p>
   </section>
@@ -149,13 +154,17 @@ footer a{color:#fff}
 
 <script>
 (function () {
+  // First 10: top 10 main languages other than English, Census 2021 (England and Wales), in rank order.
+  // Then other widely spoken languages. Each entry: [Google language code, name in that language, English name]
   var LANGS = [
-    ['pl', 'Polski', 'Polish'], ['ur', 'اردو', 'Urdu'], ['bn', 'বাংলা', 'Bengali'],
-    ['pa', 'ਪੰਜਾਬੀ', 'Punjabi'], ['gu', 'ગુજરાતી', 'Gujarati'], ['ar', 'العربية', 'Arabic'],
-    ['ro', 'Română', 'Romanian'], ['pt', 'Português', 'Portuguese'], ['es', 'Español', 'Spanish'],
+    ['pl', 'Polski', 'Polish'], ['ro', 'Română', 'Romanian'], ['pa', 'ਪੰਜਾਬੀ', 'Panjabi'],
+    ['ur', 'اردو', 'Urdu'], ['pt', 'Português', 'Portuguese'], ['es', 'Español', 'Spanish'],
+    ['ar', 'العربية', 'Arabic'], ['bn', 'বাংলা', 'Bengali'], ['gu', 'ગુજરાતી', 'Gujarati'],
+    ['it', 'Italiano', 'Italian'],
     ['so', 'Soomaali', 'Somali'], ['ta', 'தமிழ்', 'Tamil'], ['lt', 'Lietuvių', 'Lithuanian'],
-    ['cy', 'Cymraeg', 'Welsh'], ['fr', 'Français', 'French'], ['zh-CN', '中文 (简体)', 'Chinese, simplified'],
-    ['tr', 'Türkçe', 'Turkish']
+    ['tr', 'Türkçe', 'Turkish'], ['fr', 'Français', 'French'], ['zh-CN', '中文 (简体)', 'Chinese, simplified'],
+    ['zh-TW', '中文 (繁體)', 'Chinese, traditional'], ['fa', 'فارسی', 'Persian (Farsi)'],
+    ['ru', 'Русский', 'Russian'], ['de', 'Deutsch', 'German'], ['cy', 'Cymraeg', 'Welsh']
   ];
 
   var host = location.hostname, path = location.pathname;
@@ -176,23 +185,12 @@ footer a{color:#fff}
     return 'https://' + tg + path + '?_x_tr_sl=en&_x_tr_tl=' + code + '&_x_tr_hl=en&_x_tr_pto=wapp';
   }
 
-  var ul = document.getElementById('langs'), html = '';
-  if (translated) {
-    html += '<li><a href="https://' + origHost + path + '" lang="en">English<br><small>Original</small></a></li>';
-  }
+  var html = '<li><a href="' + (translated ? 'https://' + origHost + path : './') + '" lang="en">English<br><small>Original</small></a></li>';
   LANGS.forEach(function (l) {
     html += '<li><a href="' + link(l[0]) + '" lang="' + l[0] + '" hreflang="' + l[0] + '" rel="noopener">' +
             l[1] + '<br><small>' + l[2] + '</small></a></li>';
   });
-  ul.innerHTML = html;
-
-  var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], rows = '';
-  days.forEach(function (d) {
-    rows += '<tr><td>' + d + '</td>' +
-            '<td><input type="text" aria-label="What I did on ' + d + '"></td>' +
-            '<td><input type="number" min="0" inputmode="numeric" aria-label="Minutes on ' + d + '"></td></tr>';
-  });
-  document.getElementById('plan').innerHTML = rows;
+  document.getElementById('langs').innerHTML = html;
 })();
 </script>
 </body>
