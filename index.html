@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life is better in motion: your everyday guide to getting active</title>
+<meta name="description" content="Your everyday guide to getting active, available in many languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#FFDB58;--navy:#2D1F6B;--pink:#D4177F;--teal:#0B7F8C;--white:#fff;--ink:#241A57}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--yellow);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.55}
+h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+#banner{display:none;background:var(--pink);color:#fff;font-weight:700;padding:10px 20px;text-align:center}
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px;border-radius:0 0 40px 40px}
+.hero h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:700}
+.hero h1 span{color:var(--pink);background:#fff;padding:0 .25em;border-radius:12px;display:inline-block;margin-top:.1em}
+.hero p{font-size:1.25rem;font-weight:700;margin:20px 0 0;max-width:30ch}
+section{padding:48px 0 0}
+h2{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;color:var(--navy);margin-bottom:8px}
+.lead{margin:0 0 20px;font-weight:700}
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.langs a{display:flex;flex-direction:column;justify-content:center;min-height:68px;padding:10px 16px;background:#fff;border:3px solid var(--navy);border-radius:18px;text-decoration:none;font-weight:800;font-size:1.15rem}
+.langs a small{font-weight:700;font-size:.8rem;color:#5a4f8f}
+.langs a:hover{background:var(--navy);color:#fff}
+.langs a:hover small{color:#d8d2f5}
+.note{font-size:.95rem;font-weight:700;margin-top:16px;max-width:60ch}
+#localnote{display:none;background:#fff;border:3px dashed var(--navy);border-radius:14px;padding:10px 14px;margin-top:16px;font-size:.95rem}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border:3px solid var(--navy);border-radius:22px;padding:18px}
+.card h3{font-size:1.35rem;color:var(--pink);margin-bottom:6px}
+.card p{margin:0;font-weight:700;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}.chips li{background:var(--yellow);border:3px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:800}
+.goal{background:var(--navy);color:#fff;border-radius:28px;padding:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.goal b{font-family:'Fredoka',sans-serif;font-size:clamp(4rem,14vw,6rem);line-height:.9;color:var(--yellow)}
+.goal p{margin:0;font-weight:700;flex:1;min-width:200px}
+.swaps{width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:8px}
+.swaps th{text-align:left;font-family:'Fredoka',sans-serif;color:var(--navy);font-size:1.1rem;padding:0 14px}
+.swaps td{background:#fff;border:3px solid var(--navy);padding:12px 14px;font-weight:800}
+.swaps td:first-child{border-radius:16px 0 0 16px;border-right:0}
+.swaps td:last-child{border-radius:0 16px 16px 0}
+.plan{width:100%;border-collapse:separate;border-spacing:0 8px}
+.plan th{text-align:left;font-family:'Fredoka',sans-serif;color:var(--navy);padding:0 6px}
+.plan td{padding:0 6px 0 0}
+.plan td:first-child{font-family:'Fredoka',sans-serif;font-weight:700;width:4.5em;color:var(--pink)}
+.plan input{width:100%;font:inherit;font-weight:700;padding:8px 10px;border:3px solid var(--navy);border-radius:12px;background:#fff;color:var(--ink)}
+.plan td:last-child{width:6.5em}
+.safety{font-weight:700;margin-top:18px}
+footer{margin-top:56px;background:var(--navy);color:#e9e5fb;padding:32px 0 40px;font-size:.9rem}
+footer h2{color:#fff;font-size:1.4rem}
+footer li{margin-bottom:8px}
+footer a{color:#fff}
+@media print{.hero{border-radius:0}.langs a{border-width:2px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="banner" role="status">This page has been translated automatically and may contain mistakes.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Life is better <span>in motion.</span></h1>
+    <p>Your everyday guide to getting active.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="languages" aria-labelledby="lang-h">
+    <h2 id="lang-h">Choose your language</h2>
+    <p class="lead">Pick a language to read this page in.</p>
+    <ul class="langs" id="langs"></ul>
+    <p class="note">Translations are done automatically by Google Translate and may contain mistakes. If anything about your health is unclear, ask a pharmacist, GP or other health professional.</p>
+    <p id="localnote">Language links only work once this page is live on the internet. They will not work when opened from your own computer.</p>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">What's in it for you?</h2>
+    <div class="benefits">
+      <div class="card"><h3>More energy</h3><p>More power to get through your day, with energy left over for the things you love.</p></div>
+      <div class="card"><h3>Better mood</h3><p>Even short bursts of movement can improve your mood by releasing chemicals that make you feel happier.</p></div>
+      <div class="card"><h3>Improved sleep</h3><p>Staying active helps your body recharge, so you can sleep better and feel less tired.</p></div>
+      <div class="card"><h3>A longer life</h3><p>Healthy habits strengthen the immune system to help your body fight illness, protect against inflammation and support healthy ageing and longevity. Active adults also tend to have a lower risk of early death.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="risk-h">
+    <h2 id="risk-h">Why does it matter?</h2>
+    <div class="card">
+      <p class="lead">Active people have a lower risk of:</p>
+      <ul class="chips">
+        <li>Type 2 diabetes</li><li>Heart disease</li><li>Stroke</li><li>Dementia</li><li>Depression</li><li>Some cancers</li>
+      </ul>
+    </div>
+    <p class="note">The good news? It is never too late to start. Any movement is better than none. Begin with one short walk today.</p>
+  </section>
+
+  <section aria-labelledby="goal-h">
+    <h2 id="goal-h">How much should I do?</h2>
+    <div class="goal">
+      <b>150</b>
+      <p>minutes a week. That is 30 minutes on 5 days. Anything that makes you breathe faster and feel warmer counts. Start small: it is never too late to start.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="swaps-h">
+    <h2 id="swaps-h">Simple swaps</h2>
+    <p class="lead">Swaps fit exercise into busy days.</p>
+    <table class="swaps">
+      <thead><tr><th scope="col">Instead of</th><th scope="col">Try</th></tr></thead>
+      <tbody>
+        <tr><td>Driving when not needed</td><td>Taking short walks</td></tr>
+        <tr><td>Taking the lift</td><td>Taking the stairs</td></tr>
+        <tr><td>Scrolling during breaks</td><td>Short movement breaks</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Under 1 km? Walk. It is free! Cycling gets you there fast and gets your heart pumping. Try second-hand bikes online or from local shops.</p>
+  </section>
+
+  <section aria-labelledby="plan-h">
+    <h2 id="plan-h">My weekly planner</h2>
+    <p class="lead">Write what you did and for how long. Print this page to keep a copy.</p>
+    <table class="plan">
+      <thead><tr><th scope="col">Day</th><th scope="col">What I did</th><th scope="col">Minutes</th></tr></thead>
+      <tbody id="plan"></tbody>
+    </table>
+    <p class="safety">Aim for 150 minutes a week. Start small. If you have a health condition or have not been active for a while, check with your GP or pharmacist first.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Where the evidence comes from</h2>
+    <ul>
+      <li>Being consistently active is linked to around 30 to 40% lower risk of early death, and becoming more active to around 20 to 25% lower. These are associations from observational studies, not guarantees. <em>British Journal of Sports Medicine</em>, 2025, systematic review and meta-analysis of physical activity over adulthood and mortality.</li>
+      <li>In a study of 253,423 adults in England, about 67% reported 150 or more minutes of activity a week. <em>PLOS ONE</em>, 2022, doi:10.1371/journal.pone.0267277.</li>
+      <li>Worldwide, about 31% of adults did not do enough activity in 2022, up from about 23% in 2000. Strain et al., <em>The Lancet Global Health</em>, 2024; 12(8): e1232-e1243, doi:10.1016/S2214-109X(24)00150-5.</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LANGS = [
+    ['pl', 'Polski', 'Polish'], ['ur', 'اردو', 'Urdu'], ['bn', 'বাংলা', 'Bengali'],
+    ['pa', 'ਪੰਜਾਬੀ', 'Punjabi'], ['gu', 'ગુજરાતી', 'Gujarati'], ['ar', 'العربية', 'Arabic'],
+    ['ro', 'Română', 'Romanian'], ['pt', 'Português', 'Portuguese'], ['es', 'Español', 'Spanish'],
+    ['so', 'Soomaali', 'Somali'], ['ta', 'தமிழ்', 'Tamil'], ['lt', 'Lietuvių', 'Lithuanian'],
+    ['cy', 'Cymraeg', 'Welsh'], ['fr', 'Français', 'French'], ['zh-CN', '中文 (简体)', 'Chinese, simplified'],
+    ['tr', 'Türkçe', 'Turkish']
+  ];
+
+  var host = location.hostname, path = location.pathname;
+  var SUFFIX = '.translate.goog';
+  var translated = host.slice(-SUFFIX.length) === SUFFIX;
+  var origHost = host;
+  if (translated) {
+    origHost = host.slice(0, -SUFFIX.length)
+      .replace(/--/g, '\u0000').replace(/-/g, '.').replace(/\u0000/g, '-');
+    document.getElementById('banner').style.display = 'block';
+  }
+
+  var isLive = origHost !== '' && origHost !== 'localhost' && origHost.indexOf('127.') !== 0 && location.protocol !== 'file:';
+  if (!isLive) document.getElementById('localnote').style.display = 'block';
+
+  function link(code) {
+    var tg = origHost.replace(/-/g, '--').replace(/\./g, '-') + SUFFIX;
+    return 'https://' + tg + path + '?_x_tr_sl=en&_x_tr_tl=' + code + '&_x_tr_hl=en&_x_tr_pto=wapp';
+  }
+
+  var ul = document.getElementById('langs'), html = '';
+  if (translated) {
+    html += '<li><a href="https://' + origHost + path + '" lang="en">English<br><small>Original</small></a></li>';
+  }
+  LANGS.forEach(function (l) {
+    html += '<li><a href="' + link(l[0]) + '" lang="' + l[0] + '" hreflang="' + l[0] + '" rel="noopener">' +
+            l[1] + '<br><small>' + l[2] + '</small></a></li>';
+  });
+  ul.innerHTML = html;
+
+  var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], rows = '';
+  days.forEach(function (d) {
+    rows += '<tr><td>' + d + '</td>' +
+            '<td><input type="text" aria-label="What I did on ' + d + '"></td>' +
+            '<td><input type="number" min="0" inputmode="numeric" aria-label="Minutes on ' + d + '"></td></tr>';
+  });
+  document.getElementById('plan').innerHTML = rows;
+})();
+</script>
+</body>
+</html>
